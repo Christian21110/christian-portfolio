@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Christian E. Pisay | IT Graduate Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#060b14;--bg2:#0b1220;--card:#0f1929;--card2:#131f30;
+  --border:rgba(56,189,248,0.1);--border2:rgba(56,189,248,0.2);
+  --sky:#38bdf8;--teal:#2dd4bf;--amber:#fbbf24;
+  --white:#f0f6fc;--muted:#6b849e;--r:16px;--nav-h:68px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:12px;height:12px;background:var(--sky);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(56,189,248,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+.cursor.hover{width:6px;height:6px;background:var(--amber);}
+.cursor-ring.hover{width:48px;height:48px;border-color:rgba(251,191,36,0.4);}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--sky);border-radius:4px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:rgba(6,11,20,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:background .3s;}
+.logo{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:500;color:var(--sky);text-decoration:none;letter-spacing:1px;}
+.logo em{color:var(--amber);font-style:normal;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:.5px;text-transform:uppercase;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--sky);transition:width .25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--sky);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{font-size:.8rem;font-weight:600;color:#060b14;background:var(--sky);padding:8px 20px;border-radius:8px;text-decoration:none;transition:background .2s,transform .2s;}
+.nav-cta:hover{background:var(--teal);transform:translateY(-1px);}
+section{padding:100px 6%;position:relative;z-index:1;}
+.inner{max-width:1160px;margin:0 auto;}
+.section-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--sky);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.section-eyebrow::before{content:'';width:30px;height:1.5px;background:var(--sky);}
+.section-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1.5px;color:var(--white);margin-bottom:12px;line-height:1.1;}
+.section-sub{font-size:.97rem;color:var(--muted);max-width:480px;line-height:1.8;margin-bottom:56px;}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.up{opacity:1;transform:translateY(0);}
+.reveal-l{opacity:0;transform:translateX(-30px);transition:opacity .65s ease,transform .65s ease;}
+.reveal-l.up{opacity:1;transform:translateX(0);}
+.reveal-r{opacity:0;transform:translateX(30px);transition:opacity .65s ease,transform .65s ease;}
+.reveal-r.up{opacity:1;transform:translateX(0);}
+
+/* HOME */
+#home{min-height:100vh;display:flex;align-items:center;padding-top:calc(var(--nav-h)+60px);padding-bottom:80px;overflow:hidden;}
+#home::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 20%,rgba(56,189,248,.09) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 10% 80%,rgba(45,212,191,.06) 0%,transparent 60%);pointer-events:none;}
+.grid-lines{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 60% at 50% 50%,black 0%,transparent 70%);opacity:.4;}
+.home-inner{max-width:1160px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:center;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.2);border-radius:100px;padding:6px 16px;margin-bottom:26px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--sky);animation:fadeUp .5s ease both;}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(1.5);}}
+.home-name{font-size:clamp(3rem,6.5vw,5rem);font-weight:900;letter-spacing:-3px;line-height:1;animation:fadeUp .5s .1s ease both;}
+.home-name .line2{display:block;background:linear-gradient(135deg,var(--sky) 0%,var(--teal) 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cursor-blink{display:inline-block;width:4px;height:.85em;background:var(--amber);margin-left:4px;vertical-align:middle;animation:cb 1s infinite;}
+@keyframes cb{0%,100%{opacity:1;}50%{opacity:0;}}
+.home-role{margin-top:20px;font-size:1rem;font-weight:300;color:var(--muted);line-height:1.8;max-width:500px;animation:fadeUp .5s .2s ease both;}
+.home-role strong{color:var(--white);font-weight:500;}
+.home-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;animation:fadeUp .5s .3s ease both;}
+.chip{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:5px 14px;font-size:.78rem;color:var(--muted);transition:border-color .2s,color .2s;}
+.chip:hover{border-color:var(--sky);color:var(--sky);}
+.home-btns{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;animation:fadeUp .5s .4s ease both;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:10px;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .22s;letter-spacing:.2px;}
+.btn-sky{background:var(--sky);color:#060b14;}
+.btn-sky:hover{background:var(--teal);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid var(--border2);}
+.btn-ghost:hover{border-color:var(--sky);color:var(--sky);transform:translateY(-2px);}
+.photo-card{position:relative;animation:fadeUp .5s .2s ease both;}
+.photo-glow{position:absolute;inset:-20px;background:radial-gradient(ellipse at center,rgba(56,189,248,.15) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+.photo-frame{width:100%;aspect-ratio:1;border-radius:28px;background:var(--card);border:1px solid var(--border2);overflow:hidden;position:relative;}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:28px;display:block;}
+.photo-no-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:5rem;background:linear-gradient(135deg,#0f1929,#1a2a42);}
+.photo-corner{position:absolute;background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:.78rem;}
+.photo-corner.tl{top:-14px;left:-14px;}
+.photo-corner.br{bottom:-14px;right:-14px;}
+.photo-corner strong{font-family:'JetBrains Mono',monospace;color:var(--sky);}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.7rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;animation:fadeUp .5s .6s ease both;}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--sky),transparent);animation:sa 1.8s infinite;}
+@keyframes sa{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+/* ABOUT */
+#about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+.about-text{font-size:.97rem;color:var(--muted);line-height:1.9;}
+.about-text p+p{margin-top:16px;}
+.about-text strong{color:var(--white);}
+.about-highlight{display:inline-flex;align-items:center;gap:6px;color:var(--sky);font-weight:500;}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px;transition:border-color .2s,transform .2s;}
+.stat-box:hover{border-color:var(--sky);transform:translateY(-3px);}
+.stat-n{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:700;background:linear-gradient(135deg,var(--sky),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-l{font-size:.78rem;color:var(--muted);margin-top:5px;}
+.about-tags{display:flex;flex-wrap:wrap;gap:9px;}
+.atag{background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.15);border-radius:7px;padding:4px 13px;font-size:.77rem;color:var(--sky);}
+
+/* PROJECTS */
+#projects{padding-top:100px;padding-bottom:100px;}
+.proj-grid{display:flex;flex-direction:column;gap:32px;}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:22px;overflow:hidden;transition:border-color .25s,transform .25s;display:grid;}
+.proj-card:hover{border-color:rgba(56,189,248,.3);transform:translateY(-4px);}
+.proj-card.featured{grid-template-columns:1fr 1fr;}
+.proj-visual{min-height:240px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.proj-visual.capstone{background:linear-gradient(135deg,#0f1929,#0a1f35,#071524);}
+.proj-visual.sams{background:linear-gradient(135deg,#0a1f20,#0d2426,#061618);}
+.proj-visual.food{background:linear-gradient(135deg,#1f150a,#2a1c0d,#1a1006);}
+.proj-visual-art{font-size:5rem;position:relative;z-index:1;filter:drop-shadow(0 0 30px currentColor);}
+.proj-visual.capstone .proj-visual-art{color:rgba(56,189,248,.7);}
+.proj-visual.sams .proj-visual-art{color:rgba(45,212,191,.7);}
+.proj-visual.food .proj-visual-art{color:rgba(251,191,36,.7);}
+.proj-visual::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:28px 28px;}
+.proj-body{padding:34px;}
+.proj-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.proj-title{font-size:1.45rem;font-weight:800;letter-spacing:-.5px;color:var(--white);margin-bottom:8px;line-height:1.2;}
+.proj-type{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:5px;margin-bottom:16px;}
+.proj-type.cap{background:rgba(56,189,248,.1);color:var(--sky);}
+.proj-type.sams{background:rgba(45,212,191,.1);color:var(--teal);}
+.proj-type.food{background:rgba(251,191,36,.1);color:var(--amber);}
+.proj-desc{font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:22px;}
+.tech-stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+.tech{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:3px 11px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);}
+.proj-features{margin-bottom:4px;}
+.proj-features summary{font-size:.82rem;color:var(--sky);font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;}
+.proj-features summary::-webkit-details-marker{display:none;}
+.proj-features summary::before{content:'▶';font-size:.6rem;transition:transform .2s;}
+.proj-features[open] summary::before{transform:rotate(90deg);}
+.feat-list{margin-top:12px;display:flex;flex-direction:column;gap:6px;}
+.feat-item{font-size:.82rem;color:var(--muted);padding-left:16px;position:relative;line-height:1.6;}
+.feat-item::before{content:'→';position:absolute;left:0;color:var(--sky);font-size:.75rem;}
+.proj-row2{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.proj-card.small .proj-visual{min-height:180px;}
+.proj-card.small .proj-body{padding:26px;}
+.proj-card.small .proj-title{font-size:1.2rem;}
+
+/* RESUME */
+#resume{background:var(--bg2);}
+.resume-center{text-align:center;}
+.resume-center .section-eyebrow{justify-content:center;}
+.resume-center .section-eyebrow::before{display:none;}
+.resume-center .section-sub{margin:0 auto 48px;}
+.resume-preview{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--border2);border-radius:22px;overflow:hidden;}
+.resume-preview-header{background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(45,212,191,.06));border-bottom:1px solid var(--border);padding:28px 32px;display:flex;align-items:center;gap:16px;}
+.resume-icon{font-size:2.2rem;}
+.resume-meta h3{font-size:1rem;font-weight:700;color:var(--white);}
+.resume-meta p{font-size:.8rem;color:var(--muted);margin-top:3px;}
+.resume-preview-body{padding:28px 32px;}
+.resume-section-row{display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);}
+.resume-section-row:last-child{border-bottom:none;}
+.rsr-icon{font-size:1.2rem;width:32px;text-align:center;flex-shrink:0;margin-top:2px;}
+.rsr-content h4{font-size:.88rem;font-weight:600;color:var(--white);}
+.rsr-content p{font-size:.8rem;color:var(--muted);margin-top:2px;line-height:1.6;}
+.resume-btns{display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap;}
+footer{padding:40px 6%;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--sky);}
+.footer-copy{font-size:.78rem;color:var(--muted);}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{font-size:.78rem;color:var(--muted);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--sky);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:900px){
+  .home-inner{grid-template-columns:1fr;text-align:center;}
+  .photo-card{max-width:280px;margin:0 auto;}
+  .home-chips,.home-btns{justify-content:center;}
+  .about-grid,.proj-row2{grid-template-columns:1fr;}
+  .proj-card.featured{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  body{cursor:auto;}
+  .cursor,.cursor-ring{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="navbar">
+  <a class="logo" href="#home">CEP<em>.</em>dev</a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#resume">Resume</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:christian.pisay@gmail.com">Hire Me</a>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="grid-lines"></div>
+  <div class="home-inner">
+    <div>
+      <div class="badge"><span class="badge-dot"></span>Open to Opportunities &mdash; Cebu, PH</div>
+      <h1 class="home-name">Christian E.<br><span class="line2">Pisay<span class="cursor-blink"></span></span></h1>
+      <p class="home-role">
+        <strong>BSIT Graduate</strong> &middot; Technical Support &amp; Web Design Intern.<br>
+        Passionate about <strong>IT solutions</strong>, building clean interfaces,<br>
+        and solving real-world problems with technology.
+      </p>
+      <div class="home-chips">
+        <span class="chip">IT Support</span><span class="chip">Web Design</span>
+        <span class="chip">HTML / CSS</span><span class="chip">C# .NET</span>
+        <span class="chip">Firebase</span><span class="chip">MongoDB</span>
+        <span class="chip">MAUI</span><span class="chip">VS Code</span>
+      </div>
+      <div class="home-btns">
+        <a href="#projects" class="btn btn-sky">View Projects &rarr;</a>
+        <a href="#resume" class="btn btn-ghost">Download Resume</a>
+      </div>
+    </div>
+    <div class="photo-card reveal-r">
+      <div class="photo-glow"></div>
+      <div class="photo-frame">
+        <img src="CHRISTIAN_E__PISAY.jpg" alt="Christian E. Pisay"
+          onerror="this.style.display='none';document.getElementById('noimg').style.display='flex'"/>
+        <div class="photo-no-img" id="noimg" style="display:none;">&#x1F468;&#x200D;&#x1F4BB;</div>
+      </div>
+      <div class="photo-corner tl"><span>&#x1F393;</span><div><strong>BSIT</strong><br><span style="font-size:.65rem;color:var(--muted)">Graduated 2026</span></div></div>
+      <div class="photo-corner br"><span>&#x1F4CD;</span><div><strong style="font-size:.75rem">Cebu, PH</strong></div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <div class="reveal-l">
+        <div class="section-eyebrow">About Me</div>
+        <h2 class="section-title">Who I Am</h2>
+        <div class="about-text">
+          <p>I'm <strong>Christian E. Pisay</strong>, a fresh BSIT graduate from <strong>Asian College of Technology</strong> in Cebu City. I started at Cebu Technological University before completing my degree in 2026.</p>
+          <p>During my OJT, I worked as a <span class="about-highlight">&#x1F6E0; Technical Support Intern</span> at Sebuana Group Career Inc. and as a <span class="about-highlight">&#x1F3A8; Web Designer Intern</span> at Philippine British Assurance Company Inc. &mdash; giving me valuable real-world IT experience.</p>
+          <p>I'm a <strong>fast learner</strong>, highly adaptable, and thrive in team environments. I speak <strong>Filipino, Cebuano, and English</strong>. I'm actively seeking entry-level IT roles to grow professionally.</p>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-n">2</div><div class="stat-l">OJT Completions</div></div>
+          <div class="stat-box"><div class="stat-n">3</div><div class="stat-l">Major Projects</div></div>
+          <div class="stat-box"><div class="stat-n">6+</div><div class="stat-l">Years of Study</div></div>
+          <div class="stat-box"><div class="stat-n">IT</div><div class="stat-l">Support &amp; Web Design</div></div>
+        </div>
+        <div class="about-tags">
+          <span class="atag">Microsoft Office</span><span class="atag">HTML / CSS</span>
+          <span class="atag">Basic Programming</span><span class="atag">IT Troubleshooting</span>
+          <span class="atag">Firebase</span><span class="atag">MAUI .NET</span>
+          <span class="atag">MongoDB</span><span class="atag">C# .NET</span>
+          <span class="atag">VS Code</span><span class="atag">Problem Solving</span>
+          <span class="atag">Time Management</span><span class="atag">Adaptable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Projects</div>
+      <h2 class="section-title">What I've Built</h2>
+      <p class="section-sub">Academic and personal projects developed throughout my BSIT journey.</p>
+    </div>
+    <div class="proj-grid">
+      <!-- CAPSTONE -->
+      <div class="proj-card featured reveal">
+        <div class="proj-visual capstone"><div class="proj-visual-art">&#x1F4F1;</div></div>
+        <div class="proj-body">
+          <div class="proj-num">Project 01 &middot; Capstone</div>
+          <span class="proj-type cap">MAUI .NET + Firebase</span>
+          <h3 class="proj-title">Capstone Project</h3>
+          <p class="proj-desc">A cross-platform mobile application built with <strong style="color:var(--sky)">.NET MAUI</strong> and <strong style="color:var(--sky)">Firebase</strong> as the backend. Leverages real-time database capabilities and cloud authentication for a seamless experience across Android and iOS platforms.</p>
+          <div class="tech-stack">
+            <span class="tech">.NET MAUI</span><span class="tech">Firebase</span>
+            <span class="tech">C#</span><span class="tech">Cloud Firestore</span><span class="tech">Firebase Auth</span>
+          </div>
+          <details class="proj-features">
+            <summary>Key Features</summary>
+            <div class="feat-list">
+              <div class="feat-item">Cross-platform mobile app (Android &amp; iOS)</div>
+              <div class="feat-item">Real-time data sync via Firebase Firestore</div>
+              <div class="feat-item">Firebase Authentication for secure login</div>
+              <div class="feat-item">Clean MAUI UI with native performance</div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- SAMS + FOOD -->
+      <div class="proj-row2">
+        <div class="proj-card small reveal">
+          <div class="proj-visual sams"><div class="proj-visual-art">&#x1F4CB;</div></div>
+          <div class="proj-body">
+            <div class="proj-num">Project 02 &middot; Final Project</div>
+            <span class="proj-type sams">VS Code + MongoDB</span>
+            <h3 class="proj-title">Student Attendance Management System</h3>
+            <p class="proj-desc">A full-stack web &amp; mobile attendance system built across 7 labs &mdash; from wireframes to real-time mobile push notifications for absences.</p>
+            <div class="tech-stack">
+              <span class="tech">VS Code</span><span class="tech">MongoDB</span>
+              <span class="tech">Web Admin</span><span class="tech">Mobile App</span>
+            </div>
+            <details class="proj-features">
+              <summary>Labs Completed</summary>
+              <div class="feat-list">
+                <div class="feat-item">Lab 1 &ndash; Wireframes (web &amp; mobile)</div>
+                <div class="feat-item">Lab 2 &ndash; Admin Login with registration</div>
+                <div class="feat-item">Lab 3 &ndash; Mark Present / Absent / Late</div>
+                <div class="feat-item">Lab 4 &ndash; Daily &amp; weekly reports dashboard</div>
+                <div class="feat-item">Lab 5 &ndash; Student mobile login</div>
+                <div class="feat-item">Lab 6 &ndash; Attendance history (mobile)</div>
+                <div class="feat-item">Lab 7 &ndash; Push notifications for absences</div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="proj-card small reveal">
+          <div class="proj-visual food"><div class="proj-visual-art">&#x1F37D;&#xFE0F;</div></div>
+          <div class="proj-body">
+            <div class="proj-num">Project 03 &middot; COPRO2</div>
+            <span class="proj-type food">C# Windows Forms</span>
+            <h3 class="proj-title">Food Ordering System</h3>
+            <p class="proj-desc">A desktop food ordering app built in C# using Windows Forms (.NET Framework). Includes admin login, menu management, order processing, and receipt generation.</p>
+            <div class="tech-stack">
+              <span class="tech">C#</span><span class="tech">Windows Forms</span>
+              <span class="tech">.NET Framework</span><span class="tech">Visual Studio</span>
+            </div>
+            <details class="proj-features">
+              <summary>Key Features</summary>
+              <div class="feat-list">
+                <div class="feat-item">Admin login with credential validation</div>
+                <div class="feat-item">Menu browsing &amp; item selection</div>
+                <div class="feat-item">Order summary &amp; quantity management</div>
+                <div class="feat-item">Receipt generation (Form4Receipt)</div>
+                <div class="feat-item">Password show/hide toggle</div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="inner">
+    <div class="resume-center reveal">
+      <div class="section-eyebrow">Resume</div>
+      <h2 class="section-title">My Credentials</h2>
+      <p class="section-sub">ATS-optimized, one-page resume with all academic and professional experience. Ready for download.</p>
+    </div>
+    <div class="resume-preview reveal">
+      <div class="resume-preview-header">
+        <div class="resume-icon">&#x1F4C4;</div>
+        <div class="resume-meta">
+          <h3>Christian E. Pisay &mdash; Resume</h3>
+          <p>ATS-Friendly &middot; BSIT Graduate &middot; 1 Page &middot; PDF</p>
+        </div>
+      </div>
+      <div class="resume-preview-body">
+        <div class="resume-section-row">
+          <div class="rsr-icon">&#x1F3AF;</div>
+          <div class="rsr-content"><h4>Career Objective</h4><p>Fresh BSIT Graduate seeking entry-level IT role. Hands-on OJT in Technical Support &amp; Web Design.</p></div>
+        </div>
+        <div class="resume-section-row">
+          <div class="rsr-icon">&#x1F393;</div>
+          <div class="rsr-content"><h4>Education</h4><p>BS Information Technology &middot; Asian College of Technology (2023&ndash;2026, Graduated)<br/>Cebu Technological University &ndash; Main Campus (2020&ndash;2023)</p></div>
+        </div>
+        <div class="resume-section-row">
+          <div class="rsr-icon">&#x1F4BC;</div>
+          <div class="rsr-content"><h4>OJT Experience</h4><p>Technical Support Intern &middot; Sebuana Group Career Inc.<br/>Web Designer Intern &middot; Philippine British Assurance Company Inc.</p></div>
+        </div>
+        <div class="resume-section-row">
+          <div class="rsr-icon">&#x26A1;</div>
+          <div class="rsr-content"><h4>Skills</h4><p>Microsoft Office Suite &middot; IT Troubleshooting &middot; HTML/CSS &middot; Basic Programming &middot; Problem Solving</p></div>
+        </div>
+        <div class="resume-section-row">
+          <div class="rsr-icon">&#x1F465;</div>
+          <div class="rsr-content"><h4>References</h4><p>Susan Taroza (Purchasing) &middot; Andrew Bataluna (Sales Supervisor, Wilcon Depot Inc.)</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="resume-btns reveal">
+      <a href="Christian_Pisay_ATS_Resume.pdf" download class="btn btn-sky">&#x2B07; Download PDF Resume</a>
+      <a href="mailto:christian.pisay@gmail.com" class="btn btn-ghost">&#x1F4E7; Email Me</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">CEP.dev</div>
+  <div class="footer-copy">&copy; 2026 Christian E. Pisay &middot; Cebu, Philippines &#x1F1F5;&#x1F1ED;</div>
+  <div class="footer-links">
+    <a href="mailto:christian.pisay@gmail.com">Email</a>
+    <a href="tel:+639542486831">Phone</a>
+    <a href="#home">Top &uarr;</a>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('a,button,.proj-card,.stat-box,.chip').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('hover');ring.classList.add('hover');});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('hover');ring.classList.remove('hover');});
+});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('up'),i*90);});
+},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+const secs=document.querySelectorAll('section[id]'),navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let c='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id;});
+  navAs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+c));
+  document.getElementById('navbar').style.background=window.scrollY>50?'rgba(6,11,20,0.97)':'rgba(6,11,20,0.8)';
+});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+});
+</script>
+</body>
+</html>
